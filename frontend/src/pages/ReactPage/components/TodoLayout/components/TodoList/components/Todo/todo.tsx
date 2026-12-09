@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ITodo } from 'services/todos/types';
+import { ITodo } from 'services/todos/todosSlice';
 
 const styles = require('./todo.scss');
 

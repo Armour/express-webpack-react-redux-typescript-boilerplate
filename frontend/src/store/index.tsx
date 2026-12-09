@@ -1,40 +1,16 @@
-import { routerMiddleware } from 'connected-react-router/immutable';
-import { History } from 'history';
-import Immutable from 'immutable';
-import { applyMiddleware, compose, createStore, Store } from 'redux';
-import logger from 'redux-logger';
-import createSagaMiddleware from 'redux-saga';
+import { configureStore } from '@reduxjs/toolkit';
+import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 
-import createRootReducer from 'reducers';
-import sagas from 'sagas';
-import { IGlobalState } from 'types/global';
+import rootReducer from 'reducers';
 
-export default (history: History, initialState: IGlobalState | {}): Store<IGlobalState> => {
-  // Create the saga middleware
-  const sagaMiddleware = createSagaMiddleware();
+export const store = configureStore({
+  reducer: rootReducer,
+});
 
-  // Enhancer
-  const composeEnhancers =
-    typeof window === 'object' && (window as any).__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ ?
-      (window as any).__REDUX_DEVTOOLS_EXTENSION_COMPOSE__({
-        serialize: {
-          immutable: Immutable,
-        },
-      }) : compose;
-  const enhancer = composeEnhancers(
-    applyMiddleware(routerMiddleware(history), sagaMiddleware, logger),
-  );
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
 
-  // Store
-  const store = createStore(createRootReducer(history), initialState, enhancer);
-  sagaMiddleware.run(sagas);
+export const useAppDispatch: () => AppDispatch = useDispatch;
+export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
 
-  // Enable Webpack hot module replacement for reducers
-  if (module.hot) {
-    module.hot.accept('../reducers', () => {
-      store.replaceReducer(createRootReducer(history));
-    });
-  }
-
-  return store;
-};
+export default store;

@@ -1,15 +1,20 @@
-import express from 'express';
+"use strict";
 
-import {
-  getAllNotes, getNote, addNote, editNote, removeNote,
-} from '../controllers/notes';
+const express = require("express");
+const {
+  getAllNotes,
+  getNote,
+  addNote,
+  editNote,
+  removeNote,
+} = require("../controllers/notes");
 
 const router = express.Router();
 
-router.get('/', getAllNotes);
-router.get('/:id', getNote);
-router.post('/', addNote);
-router.put('/:id', editNote);
-router.delete('/:id', removeNote);
+router.get("/", getAllNotes);
+router.get("/:id", getNote);
+router.post("/", addNote);
+router.put("/:id", editNote);
+router.delete("/:id", removeNote);
 
-export default router;
+module.exports = router;

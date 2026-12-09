@@ -24,12 +24,21 @@ export class Carousel extends React.Component {
 
   public componentDidMount() {
     const carouselElems = document.querySelectorAll('.carousel.carousel-slider');
+    carouselElems.forEach((elem) => {
+      const existing = M.Carousel.getInstance(elem);
+      if (existing) existing.destroy();
+    });
     const carousels = M.Carousel.init(carouselElems, carouselConfig);
     this.timer = window.setTimeout(() => this.autoPlayCarousel(carousels), CAROUSEL_AUTOPLAY_INTERVAL);
   }
 
   public componentWillUnmount() {
     clearTimeout(this.timer);
+    const carouselElems = document.querySelectorAll('.carousel.carousel-slider');
+    carouselElems.forEach((elem) => {
+      const existing = M.Carousel.getInstance(elem);
+      if (existing) existing.destroy();
+    });
   }
 
   public autoPlayCarousel = (carousels: M.Carousel[]) => {

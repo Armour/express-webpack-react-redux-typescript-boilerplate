@@ -1,11 +1,8 @@
 # express-webpack-react-redux-typescript-boilerplate
 
-[![Dependency Status](https://david-dm.org/Armour/express-webpack-react-redux-typescript-boilerplate/status.svg)](https://david-dm.org/Armour/express-webpack-react-redux-typescript-boilerplate)
-[![CircleCI](https://circleci.com/gh/Armour/express-webpack-react-redux-typescript-boilerplate/tree/master.svg?style=shield)](https://circleci.com/gh/Armour/express-webpack-react-redux-typescript-boilerplate/tree/master)
-[![Appveyor](https://ci.appveyor.com/api/projects/status/github/Armour/express-webpack-react-redux-typescript-boilerplate?svg=true&branch=master)](https://ci.appveyor.com/api/projects/status/github/Armour/express-webpack-react-redux-typescript-boilerplate?svg=true&branch=master)
-[![Coverage Status](https://coveralls.io/repos/github/Armour/express-webpack-react-redux-typescript-boilerplate/badge.svg?branch=master)](https://coveralls.io/github/Armour/express-webpack-react-redux-typescript-boilerplate?branch=master)
+[![CI](https://github.com/Armour/express-webpack-react-redux-typescript-boilerplate/actions/workflows/ci.yml/badge.svg)](https://github.com/Armour/express-webpack-react-redux-typescript-boilerplate/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](http://makeapullrequest.com)
-[![Tested with jest](https://img.shields.io/badge/tested_with-jest-99424f.svg)](https://github.com/facebook/jest)
+[![Tested with jest](https://img.shields.io/badge/tested_with-jest-99424f.svg)](https://jestjs.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Template from jarvis](https://img.shields.io/badge/Hi-Jarvis-ff69b4.svg)](https://github.com/Armour/Jarvis)
 
@@ -22,37 +19,25 @@
 ## Stack
 
 * [x] [yarn](https://github.com/yarnpkg/yarn) - dependency manager
-* [x] [express](http://expressjs.com/) - node.js web framework for backend
+* [x] [express 4](http://expressjs.com/) - Node.js web framework for backend (with optional PostgreSQL + Redis and built-in in-memory fallback for zero-config dev/demos)
 * [x] [postgresql](https://www.postgresql.org/) - advanced open source database
 * [x] [materialize](http://materializecss.com/) - a modern responsive front-end framework based on Material Design
-* [x] [sass](https://github.com/sass/sass) - CSS pre-processors
+* [x] [sass](https://github.com/sass/sass) (Dart Sass) - CSS pre-processor
 * [x] [postcss](https://github.com/postcss/postcss) - CSS post-processor
-* [x] [css-modules](https://github.com/css-modules/css-modules) - for default scoped/local css
-* [x] [typescript](https://github.com/Microsoft/TypeScript) - a typed superset of javascript that scales
-* [x] [webpack 4](https://github.com/webpack/webpack) - module bundler
-* [x] [webpack-dev-server](https://github.com/webpack/webpack-dev-server) - serves a webpack app in development mode with hot reload
-* [x] followed [ES6 standard](https://github.com/lukehoban/es6features)
-* [x] [babel](https://babeljs.io/) - a JavaScript compiler that compile ES6 to ES5
-* [x] [react](https://facebook.github.io/react/) - a JavaScript library for building user interfaces
-* [x] [react-hot-loader 4](https://github.com/gaearon/react-hot-loader) - hot module reload!
-* [x] [react-router 4](https://github.com/ReactTraining/react-router) - declarative routing for React
-* [x] [react-redux 6](https://github.com/reactjs/react-redux) - the official react bindings for [redux 4](https://github.com/reactjs/redux) (a predictable state container for js apps)
-* [x] [react-saga](https://github.com/redux-saga/redux-saga/) - make redux asynchronous flows easy to read, write and test, the replacement for [redux-thunk](https://github.com/reduxjs/redux-thunk)
-* [x] [connected-react-router 6](https://github.com/supasate/connected-react-router) - a redux binding for react-router 4, the replacement for [react-router-redux v5](https://github.com/ReactTraining/react-router/tree/master/packages/react-router-redux)
-* [x] [react-i18next](https://github.com/i18next/react-i18next) - internationalization for react done right
-* [x] [immutable.js](https://github.com/facebook/immutable-js/) - persistent Immutable data structures for react redux state management
-* [x] [editorconfig](http://editorconfig.org/) - maintain consistent coding styles between different editors and IDEs
-* [x] [eslint](http://eslint.org/) - lint javascript files (.js, .jsx)
-* [x] [tslint](https://palantir.github.io/tslint/) - lint typescript files (.ts, .tsx)
-* [x] [stylelint](https://stylelint.io/) - lint style files (.css, .scss)
-* [x] [commitlint](https://github.com/marionebl/commitlint) - lint git commit messages
-* [x] [jest](https://facebook.github.io/jest/) - painless javascript testing
-* [x] [coveralls](https://coveralls.io/) - test coverage
-* [x] [husky](https://github.com/typicode/husky) - git hooks
-* [x] [circle-ci 2](https://circleci.com/) - continuous integration tool for testing and deployment
-* [x] [heroku](https://www.heroku.com/) - a platform as a service (PaaS) that enables developers to build, run, and operate applications entirely in the cloud.
-* [x] [docker](https://github.com/docker/docker) - the open-source application container engine
-* [x] [RESTful API design](https://docs.microsoft.com/en-us/azure/architecture/best-practices/api-design) - follow RESTful api design best practice
+* [x] [css-modules](https://github.com/css-modules/css-modules) - scoped/local CSS
+* [x] [typescript 5](https://www.typescriptlang.org/) - typed superset of JavaScript
+* [x] [webpack 5](https://github.com/webpack/webpack) - module bundler with filesystem caching
+* [x] [webpack-dev-server 5](https://github.com/webpack/webpack-dev-server) - development server with React Fast Refresh
+* [x] [babel 7](https://babeljs.io/) - JavaScript/TypeScript compiler
+* [x] [react 18](https://react.dev/) - UI library
+* [x] [react-router 6](https://reactrouter.com/) - declarative routing for React
+* [x] [redux toolkit](https://redux-toolkit.js.org/) + [react-redux 9](https://react-redux.js.org/) - official Redux state management with slices & `createAsyncThunk`
+* [x] [react-i18next 15](https://react.i18next.com/) - internationalization (`en`, `zh`, `jp`)
+* [x] [eslint 9](https://eslint.org/) + `typescript-eslint` - unified JS/TS linting
+* [x] [jest 29](https://jestjs.io/) + [React Testing Library](https://testing-library.com/) + [Supertest](https://github.com/ladjs/supertest) - frontend & backend testing
+* [x] [husky 9](https://github.com/typicode/husky) + [commitlint](https://commitlint.js.org/) - git hooks
+* [x] [GitHub Actions](https://github.com/features/actions) - CI for typecheck, lint, test, and production build
+* [x] [Vercel](https://vercel.com/) (`vercel.json` + `/api/index.js`) & [Docker](https://github.com/docker/docker) - deployment ready
 
 ## How to run the sample code
 

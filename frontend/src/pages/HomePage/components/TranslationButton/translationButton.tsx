@@ -1,4 +1,4 @@
-import i18next from 'i18next';
+import type { i18n as I18nInstance } from 'i18next';
 import React from 'react';
 import { Translation } from 'react-i18next';
 
@@ -12,7 +12,7 @@ export class TranslationButton extends React.Component {
     M.FloatingActionButton.init(elems, floatingActionButtonConfig);
   }
 
-  public changeLanguage = (i18n: i18next.i18n, lng: string) => (e: React.MouseEvent<HTMLElement>) => {
+  public changeLanguage = (i18n: I18nInstance, lng: string) => (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
     i18n.changeLanguage(lng);
   }

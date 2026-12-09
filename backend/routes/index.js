@@ -1,9 +1,10 @@
-import express from 'express';
+"use strict";
 
-import notesRtr from './notes';
+const express = require("express");
+const notesRouter = require("./notes");
 
 const router = express.Router();
 
-router.use('/notes', notesRtr);
+router.use("/notes", notesRouter);
 
-export default router;
+module.exports = router;

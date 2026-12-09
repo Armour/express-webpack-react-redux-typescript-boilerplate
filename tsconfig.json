@@ -1,21 +1,20 @@
 {
-  "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": "frontend/src",
-    "target": "es6",
-    "module": "esnext",
-    "moduleResolution": "node",
-    "jsx": "react",
+    "target": "ES2020",
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
     "esModuleInterop": true,
-    "noEmitOnError": true,
-    "noImplicitReturns": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "sourceMap": true,
-    "strict": true
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "sourceMap": true
   },
-  "exclude": [
-    "node_modules",
-    "**/__tests__/**"
-  ]
+  "include": ["frontend/src"],
+  "exclude": ["node_modules", "**/__tests__/**", "**/__test__/**"]
 }

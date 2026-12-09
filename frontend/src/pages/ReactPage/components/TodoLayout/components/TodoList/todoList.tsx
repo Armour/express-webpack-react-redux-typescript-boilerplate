@@ -1,74 +1,43 @@
-import { List } from 'immutable';
 import React from 'react';
-import { connect } from 'react-redux';
-import { AnyAction, Dispatch } from 'redux';
 
-import { toggleTodo } from 'services/todos/actions';
 import { VISIBILITY_FILTER_OPTIONS } from 'services/todos/constants';
-import { ITodo, ITodosStateRecord } from 'services/todos/types';
-import { IGlobalStateRecord } from 'types/global';
+import { ITodo, toggleTodo } from 'services/todos/todosSlice';
+import { useAppDispatch, useAppSelector } from 'store';
 import Todo from './components/Todo';
 
-// Component
-
-interface ITodoListStateProps {
-  todos: List<ITodo>;
-}
-
-interface ITodoListDispatchProps {
-  toggleTodo(id: string): void;
-}
-
-interface ITodoListProps extends ITodoListStateProps, ITodoListDispatchProps { }
-
-export class TodoList extends React.Component<ITodoListProps> {
-  public onClick = (id: string) => (e: React.MouseEvent<HTMLElement>) => {
-    e.preventDefault();
-    this.props.toggleTodo(id);
-  }
-
-  public render() {
-    const todoList = this.props.todos.map((todo) =>
-      <Todo key={todo.id} {...todo} onClick={this.onClick(todo.id)} />,
-    );
-    if (todoList.count() > 0) {
-      return (
-        <ul className='collection'>
-          {todoList}
-        </ul>
-      );
-    } else {
-      return (null);
-    }
-  }
-}
-
-// Container
-
-const getVisibleTodos = (todosState: ITodosStateRecord): List<ITodo> => {
-  switch (todosState.visibilityFilter) {
-    case VISIBILITY_FILTER_OPTIONS.SHOW_ALL:
-      return todosState.todos;
+const getVisibleTodos = (todos: ITodo[], visibilityFilter: string): ITodo[] => {
+  switch (visibilityFilter) {
     case VISIBILITY_FILTER_OPTIONS.SHOW_COMPLETED:
-      return todosState.todos.filter((t) => t !== undefined && t.completed);
+      return todos.filter((t) => t.completed);
     case VISIBILITY_FILTER_OPTIONS.SHOW_ACTIVE:
-      return todosState.todos.filter((t) => t !== undefined && !t.completed);
+      return todos.filter((t) => !t.completed);
+    case VISIBILITY_FILTER_OPTIONS.SHOW_ALL:
     default:
-      return todosState.todos;
+      return todos;
   }
 };
 
-const mapStateToProps = (state: IGlobalStateRecord): ITodoListStateProps => ({
-  todos: getVisibleTodos(state.get('todosState')),
-});
+export const TodoList: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const { todos, visibilityFilter } = useAppSelector((state) => state.todosState);
+  const visibleTodos = getVisibleTodos(todos, visibilityFilter);
 
-const mapDispatchToProps = (dispatch: Dispatch<AnyAction>): ITodoListDispatchProps => ({
-  toggleTodo: (id: string) => {
+  const handleClick = (id: string) => (e: React.MouseEvent<HTMLElement>) => {
+    e.preventDefault();
     dispatch(toggleTodo(id));
-  },
-});
+  };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(TodoList);
+  if (visibleTodos.length === 0) {
+    return null;
+  }
+
+  return (
+    <ul className='collection'>
+      {visibleTodos.map((todo) => (
+        <Todo key={todo.id} {...todo} onClick={handleClick(todo.id)} />
+      ))}
+    </ul>
+  );
+};
+
+export default TodoList;

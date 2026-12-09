@@ -1,64 +1,33 @@
 import React from 'react';
-import { connect } from 'react-redux';
-import { AnyAction, Dispatch } from 'redux';
 
-import { setVisibilityFilter } from 'services/todos/actions';
-import { IGlobalStateRecord } from 'types/global';
+import { setVisibilityFilter } from 'services/todos/todosSlice';
+import { useAppDispatch, useAppSelector } from 'store';
 
 const styles = require('./todoFilter.scss');
 
-// Component
-
-interface ITodoFilterStateProps {
-  active: boolean;
-}
-
-interface ITodoFilterDispatchProps {
-  setVisibilityFilter(): void;
-}
-
-interface ITodoFilterProps extends ITodoFilterStateProps, ITodoFilterDispatchProps { }
-
-export class TodoFilter extends React.Component<ITodoFilterProps> {
-  public onClick = (e: React.MouseEvent<HTMLElement>) => {
-    e.preventDefault();
-    this.props.setVisibilityFilter();
-  }
-
-  public render() {
-    if (this.props.active) {
-      return (
-        <a href='#' className={`btn waves-effect waves-light ${styles['todo-filter-btn']}`} onClick={this.onClick}>
-          {this.props.children}
-        </a>
-      );
-    } else {
-      return (
-        <a href='#' className={`btn-flat waves-effect waves-light ${styles['todo-filter-btn']}`} onClick={this.onClick}>
-          {this.props.children}
-        </a>
-      );
-    }
-  }
-}
-
-// Container
-
-interface ITodoFilterOwnProps {
+interface ITodoFilterProps {
   filter: string;
+  children?: React.ReactNode;
 }
 
-const mapStateToProps = (state: IGlobalStateRecord, ownProps: ITodoFilterOwnProps): ITodoFilterStateProps => ({
-  active: ownProps.filter === state.get('todosState').visibilityFilter,
-});
+export const TodoFilter: React.FC<ITodoFilterProps> = ({ filter, children }) => {
+  const dispatch = useAppDispatch();
+  const active = useAppSelector((state) => state.todosState.visibilityFilter === filter);
 
-const mapDispatchToProps = (dispatch: Dispatch<AnyAction>, ownProps: ITodoFilterOwnProps): ITodoFilterDispatchProps => ({
-  setVisibilityFilter: () => {
-    dispatch(setVisibilityFilter(ownProps.filter));
-  },
-});
+  const onClick = (e: React.MouseEvent<HTMLElement>) => {
+    e.preventDefault();
+    dispatch(setVisibilityFilter(filter));
+  };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(TodoFilter);
+  const btnClass = active
+    ? `btn waves-effect waves-light ${styles['todo-filter-btn']}`
+    : `btn-flat waves-effect waves-light ${styles['todo-filter-btn']}`;
+
+  return (
+    <a href='#' className={btnClass} onClick={onClick}>
+      {children}
+    </a>
+  );
+};
+
+export default TodoFilter;

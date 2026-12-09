@@ -1,21 +1,18 @@
-import { ConnectedRouter } from 'connected-react-router/immutable';
-import { History } from 'history';
 import React from 'react';
 import { Provider } from 'react-redux';
-import { Store } from 'redux';
+import { BrowserRouter } from 'react-router-dom';
 
 import router from 'router';
-import { IGlobalState } from 'types/global';
+import { store as appStore } from 'store';
 
 interface IAppProps {
-  store: Store<IGlobalState>;
-  history: History;
+  store?: typeof appStore;
 }
 
-export default (props: IAppProps) => (
-  <Provider store={props.store}>
-    <ConnectedRouter history={props.history}>
-      {router}
-    </ConnectedRouter>
+const App: React.FC<IAppProps> = ({ store = appStore }) => (
+  <Provider store={store}>
+    <BrowserRouter>{router}</BrowserRouter>
   </Provider>
 );
+
+export default App;

@@ -14,8 +14,8 @@ interface INotFoundPageState {
   imageId: number;
 }
 
-export class NotFoundPage extends React.Component<{}, INotFoundPageState> {
-  constructor(props: {}) {
+export class NotFoundPage extends React.Component<Record<string, never>, INotFoundPageState> {
+  constructor(props: Record<string, never>) {
     super(props);
     this.state = { imageId: this.getRandomInt(0, notFoundImageList.length) };
   }

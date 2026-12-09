@@ -6,6 +6,7 @@ import './prismCodes.scss';
 
 interface IPrismCodesProps {
   language: string;
+  children?: React.ReactNode;
 }
 
 export default class PrismCodes extends React.Component<IPrismCodesProps> {
